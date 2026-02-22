@@ -1,0 +1,919 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book with Joy — Appointment Setter & Customer Service</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --cream: #faf7f2;
+        --warm-white: #fefcf8;
+        --ink: #1c1917;
+        --muted: #78716c;
+        --rose: #c4956a;
+        --rose-light: #e8d5c0;
+        --rose-dark: #9a6b45;
+        --sage: #8b9e8a;
+        --border: rgba(28, 25, 23, 0.1);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--cream);
+        color: var(--ink);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      /* NAV */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        padding: 20px 48px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        mix-blend-mode: normal;
+        background: rgba(250, 247, 242, 0.92);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+        transition: all 0.3s ease;
+      }
+      .nav-logo {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        color: var(--ink);
+        text-decoration: none;
+      }
+      .nav-links {
+        display: flex;
+        gap: 36px;
+        list-style: none;
+      }
+      .nav-links a {
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        transition: color 0.2s;
+      }
+      .nav-links a:hover {
+        color: var(--rose);
+      }
+
+      /* HERO */
+      .hero {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        padding: 0;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-left {
+        padding: 120px 60px 80px 80px;
+        position: relative;
+        z-index: 2;
+      }
+      .hero-eyebrow {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--rose);
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .hero-eyebrow::before {
+        content: "";
+        display: block;
+        width: 32px;
+        height: 1px;
+        background: var(--rose);
+      }
+      .hero-name {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(52px, 6vw, 88px);
+        font-weight: 300;
+        line-height: 1.05;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+        margin-bottom: 8px;
+      }
+      .hero-name em {
+        font-style: italic;
+        color: var(--rose);
+      }
+      .hero-role {
+        font-size: 15px;
+        font-weight: 400;
+        color: var(--muted);
+        letter-spacing: 0.05em;
+        margin-bottom: 36px;
+      }
+      .hero-desc {
+        font-size: 16px;
+        line-height: 1.8;
+        color: var(--ink);
+        max-width: 420px;
+        margin-bottom: 48px;
+        opacity: 0.8;
+      }
+      .hero-cta-row {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .btn-primary {
+        background: var(--ink);
+        color: var(--warm-white);
+        padding: 14px 32px;
+        border-radius: 2px;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition: all 0.3s;
+        display: inline-block;
+      }
+      .btn-primary:hover {
+        background: var(--rose-dark);
+        transform: translateY(-1px);
+      }
+      .btn-outline {
+        border: 1px solid var(--ink);
+        color: var(--ink);
+        padding: 13px 32px;
+        border-radius: 2px;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition: all 0.3s;
+        display: inline-block;
+      }
+      .btn-outline:hover {
+        background: var(--ink);
+        color: var(--warm-white);
+      }
+      .hero-right {
+        position: relative;
+        height: 100vh;
+        overflow: hidden;
+      }
+      .hero-right img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+        filter: sepia(10%) brightness(0.97);
+      }
+      .hero-right::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to right, var(--cream) 0%, transparent 20%);
+      }
+      .hero-stats {
+        display: flex;
+        gap: 40px;
+        margin-top: 60px;
+        padding-top: 40px;
+        border-top: 1px solid var(--border);
+      }
+      .stat-num {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 40px;
+        font-weight: 300;
+        color: var(--rose);
+        line-height: 1;
+      }
+      .stat-label {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+
+      /* SECTIONS */
+      section {
+        padding: 100px 0;
+      }
+      .container {
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 0 48px;
+      }
+
+      .section-label {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--rose);
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .section-label::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
+      .section-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(36px, 4vw, 56px);
+        font-weight: 300;
+        line-height: 1.1;
+        margin-bottom: 60px;
+      }
+
+      /* ABOUT */
+      .about-section {
+        background: var(--warm-white);
+      }
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        align-items: center;
+      }
+      .about-text p {
+        font-size: 17px;
+        line-height: 1.85;
+        color: var(--ink);
+        opacity: 0.85;
+        margin-bottom: 24px;
+      }
+      .about-image-wrap {
+        position: relative;
+      }
+      .about-image-frame {
+        width: 100%;
+        aspect-ratio: 3/4;
+        overflow: hidden;
+        border-radius: 2px;
+      }
+      .about-image-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+        transition: transform 0.6s ease;
+      }
+      .about-image-frame:hover img {
+        transform: scale(1.03);
+      }
+      .about-image-decor {
+        position: absolute;
+        top: -20px;
+        right: -20px;
+        width: 100%;
+        height: 100%;
+        border: 1px solid var(--rose-light);
+        border-radius: 2px;
+        z-index: -1;
+      }
+
+      /* EXPERIENCE */
+      .exp-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+      .exp-item {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        gap: 40px;
+        padding: 40px 0;
+        border-bottom: 1px solid var(--border);
+        position: relative;
+      }
+      .exp-item:first-child {
+        border-top: 1px solid var(--border);
+      }
+      .exp-meta {
+        padding-top: 4px;
+      }
+      .exp-company {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ink);
+        margin-bottom: 4px;
+      }
+      .exp-period {
+        font-size: 12px;
+        color: var(--rose);
+        letter-spacing: 0.05em;
+      }
+      .exp-location {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+      .exp-role {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 26px;
+        font-weight: 400;
+        margin-bottom: 16px;
+        color: var(--ink);
+      }
+      .exp-bullets {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .exp-bullets li {
+        font-size: 14px;
+        line-height: 1.7;
+        color: var(--muted);
+        padding-left: 20px;
+        position: relative;
+      }
+      .exp-bullets li::before {
+        content: "—";
+        position: absolute;
+        left: 0;
+        color: var(--rose-light);
+      }
+
+      /* SKILLS */
+      .skills-section {
+        background: var(--ink);
+        color: var(--warm-white);
+      }
+      .skills-section .section-title {
+        color: var(--warm-white);
+      }
+      .skills-section .section-label {
+        color: var(--rose);
+      }
+      .skills-section .section-label::after {
+        background: rgba(255, 255, 255, 0.1);
+      }
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2px;
+      }
+      .skill-cat {
+        background: rgba(255, 255, 255, 0.04);
+        padding: 40px 32px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        transition: background 0.3s;
+      }
+      .skill-cat:hover {
+        background: rgba(255, 255, 255, 0.07);
+      }
+      .skill-cat-title {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--rose);
+        margin-bottom: 24px;
+      }
+      .skill-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .skill-tag {
+        background: rgba(255, 255, 255, 0.08);
+        color: rgba(255, 255, 255, 0.75);
+        padding: 6px 14px;
+        border-radius: 1px;
+        font-size: 12px;
+        letter-spacing: 0.03em;
+        transition: all 0.2s;
+        cursor: default;
+      }
+      .skill-tag:hover {
+        background: var(--rose);
+        color: white;
+      }
+
+      /* CONTACT */
+      .contact-section {
+        background: var(--cream);
+        position: relative;
+        overflow: hidden;
+      }
+      .contact-section::before {
+        content: "HELLO";
+        position: absolute;
+        font-family: "Cormorant Garamond", serif;
+        font-size: 280px;
+        font-weight: 300;
+        color: rgba(196, 149, 106, 0.06);
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        white-space: nowrap;
+        pointer-events: none;
+        letter-spacing: -0.02em;
+      }
+      .contact-inner {
+        max-width: 680px;
+      }
+      .contact-inner .section-title {
+        margin-bottom: 24px;
+      }
+      .contact-desc {
+        font-size: 18px;
+        line-height: 1.7;
+        color: var(--muted);
+        margin-bottom: 48px;
+      }
+      .contact-links {
+        display: flex;
+        gap: 24px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-bottom: 48px;
+      }
+      .contact-link {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        color: var(--ink);
+        text-decoration: none;
+        padding-bottom: 2px;
+        border-bottom: 1px solid var(--ink);
+        transition:
+          color 0.2s,
+          border-color 0.2s;
+      }
+      .contact-link:hover {
+        color: var(--rose);
+        border-color: var(--rose);
+      }
+      .contact-detail {
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 8px;
+      }
+
+      /* FOOTER */
+      footer {
+        background: var(--ink);
+        color: rgba(255, 255, 255, 0.4);
+        padding: 32px 48px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 12px;
+        letter-spacing: 0.04em;
+      }
+      footer .footer-name {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 18px;
+        font-weight: 300;
+        color: rgba(255, 255, 255, 0.6);
+      }
+
+      /* ANIMATIONS */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .hero-eyebrow {
+        animation: fadeUp 0.8s ease both;
+        animation-delay: 0.1s;
+      }
+      .hero-name {
+        animation: fadeUp 0.8s ease both;
+        animation-delay: 0.25s;
+      }
+      .hero-role {
+        animation: fadeUp 0.8s ease both;
+        animation-delay: 0.35s;
+      }
+      .hero-desc {
+        animation: fadeUp 0.8s ease both;
+        animation-delay: 0.45s;
+      }
+      .hero-cta-row {
+        animation: fadeUp 0.8s ease both;
+        animation-delay: 0.55s;
+      }
+      .hero-stats {
+        animation: fadeUp 0.8s ease both;
+        animation-delay: 0.65s;
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 900px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .hero-right {
+          display: none;
+        }
+        .hero-left {
+          padding: 120px 32px 80px;
+        }
+        .about-grid {
+          grid-template-columns: 1fr;
+        }
+        .skills-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .exp-item {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+        nav {
+          padding: 16px 32px;
+        }
+        .nav-links {
+          display: none;
+        }
+        footer {
+          flex-direction: column;
+          gap: 8px;
+          text-align: center;
+        }
+      }
+      @media (max-width: 600px) {
+        .container {
+          padding: 0 24px;
+        }
+        .skills-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+    <!-- external CSS overrides and additional rules -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <nav>
+      <a class="nav-logo" href="#">Cristine Joy Lopez</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-left">
+        <div class="hero-eyebrow">Available for Remote Work</div>
+        <h1 class="hero-name">Cristine<br /><em>Joy</em> Lopez</h1>
+        <p class="hero-role">
+          Appointment Setter &nbsp;·&nbsp; Customer Service Specialist
+        </p>
+        <p class="hero-desc">
+          A detail-loving go-getter who thrives on keeping things organised and
+          making life easier for everyone around her — with a background
+          spanning real estate, hospitality, and education.
+        </p>
+        <div class="hero-cta-row">
+          <a href="#contact" class="btn-primary">Let's Work Together</a>
+          <a href="#experience" class="btn-outline">View Experience</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="stat-num">7+</div>
+            <div class="stat-label">Years Experience</div>
+          </div>
+          <div>
+            <div class="stat-num">3</div>
+            <div class="stat-label">Industries Served</div>
+          </div>
+          <div>
+            <div class="stat-num">15+</div>
+            <div class="stat-label">Tools Mastered</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <img src="img/onCall.png" alt="Cristine Joy Lopez" />
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about-section" id="about">
+      <div class="container reveal">
+        <div class="about-grid">
+          <div class="about-text">
+            <div class="section-label reveal">About Me</div>
+            <h2 class="section-title reveal">
+              Behind every<br /><em
+                style="
+                  font-family: &quot;Cormorant Garamond&quot;, serif;
+                  font-style: italic;
+                "
+                >smooth operation</em
+              ><br />is great support
+            </h2>
+            <p class="reveal">
+              I'm a people-first professional with a knack for organisation,
+              communication, and getting things done. Whether it's managing a
+              packed calendar, qualifying leads for a sales team, or ensuring
+              every guest feels valued — I show up fully and deliver with care.
+            </p>
+            <p class="reveal">
+              With a background in teaching, I bring patience, clear
+              communication, and an ability to break down complex ideas. Paired
+              with hands-on CRM experience and a fast-learning attitude, I'm
+              your behind-the-scenes partner.
+            </p>
+            <p class="reveal">
+              📍 Bayombong, Nueva Vizcaya, Philippines &nbsp;·&nbsp; Open to
+              Global Remote
+            </p>
+          </div>
+          <div class="about-image-wrap">
+            <div class="about-image-frame">
+              <img src="img/profile.png" alt="Cristine Joy Lopez" />
+            </div>
+            <div class="about-image-decor"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="container">
+        <div class="section-label reveal">Work History</div>
+        <h2 class="section-title reveal">Experience</h2>
+        <div class="exp-list">
+          <div class="exp-item reveal">
+            <div class="exp-meta">
+              <div class="exp-company">TRG Commercial Real Estate</div>
+              <div class="exp-period">2025 – 2026</div>
+              <div class="exp-location">USA · Remote</div>
+            </div>
+            <div class="exp-body">
+              <div class="exp-role">Inside Sales Associate</div>
+              <ul class="exp-bullets">
+                <li>
+                  Conducted cold and warm outreach to potential buyers and
+                  sellers of park strip commercial properties.
+                </li>
+                <li>
+                  Identified and qualified prospects to generate high-quality
+                  leads for the sales pipeline.
+                </li>
+                <li>
+                  Provided detailed property information and answered inquiries
+                  to support client decision-making.
+                </li>
+                <li>
+                  Maintained accurate prospect and property data in the CRM
+                  system with meticulous attention to detail.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="exp-item reveal">
+            <div class="exp-meta">
+              <div class="exp-company">SC Reservations</div>
+              <div class="exp-period">2023 – 2024</div>
+              <div class="exp-location">Philippines</div>
+            </div>
+            <div class="exp-body">
+              <div class="exp-role">Reservations Sales Specialist</div>
+              <ul class="exp-bullets">
+                <li>
+                  Handled inbound and outbound guest inquiries, assisting with
+                  reservations, room availability, and special requests.
+                </li>
+                <li>
+                  Promoted hotel services, packages, and loyalty programs to
+                  maximise bookings and revenue.
+                </li>
+                <li>
+                  Maintained accurate guest and reservation information across
+                  CRM platforms.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="exp-item reveal">
+            <div class="exp-meta">
+              <div class="exp-company">Aldersgate College Inc.</div>
+              <div class="exp-period">2021 – 2023</div>
+              <div class="exp-location">Philippines</div>
+            </div>
+            <div class="exp-body">
+              <div class="exp-role">High School Teacher</div>
+              <ul class="exp-bullets">
+                <li>
+                  Taught English lessons focused on grammar, vocabulary,
+                  reading, and conversation skills.
+                </li>
+                <li>
+                  Assessed student progress and provided personalised feedback
+                  to improve communication skills.
+                </li>
+                <li>
+                  Used interactive activities to boost engagement and practical
+                  language use.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="exp-item reveal">
+            <div class="exp-meta">
+              <div class="exp-company">Foundever</div>
+              <div class="exp-period">2018 – 2021</div>
+              <div class="exp-location">Philippines</div>
+            </div>
+            <div class="exp-body">
+              <div class="exp-role">Reservations Sales Specialist</div>
+              <ul class="exp-bullets">
+                <li>
+                  Handled inbound and outbound customer inquiries, resolving
+                  issues promptly and professionally.
+                </li>
+                <li>
+                  Provided product and service information to assist customers
+                  with their needs.
+                </li>
+                <li>
+                  Maintained accurate records of all customer interactions in
+                  the system.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="skills-section" id="skills">
+      <div class="container">
+        <div class="section-label">Tools & Expertise</div>
+        <h2 class="section-title">Skills &amp; Software</h2>
+        <div class="skills-grid">
+          <div class="skill-cat">
+            <div class="skill-cat-title">Project Management</div>
+            <div class="skill-tags">
+              <span class="skill-tag">Trello</span>
+              <span class="skill-tag">Asana</span>
+              <span class="skill-tag">Airtable</span>
+              <span class="skill-tag">ClickUp</span>
+              <span class="skill-tag">Monday.com</span>
+              <span class="skill-tag">Microsoft 365</span>
+              <span class="skill-tag">Google Workspace</span>
+            </div>
+          </div>
+          <div class="skill-cat">
+            <div class="skill-cat-title">CRM Platforms</div>
+            <div class="skill-tags">
+              <span class="skill-tag">GoHighLevel</span>
+              <span class="skill-tag">HubSpot</span>
+              <span class="skill-tag">Salesforce</span>
+              <span class="skill-tag">Calendly</span>
+            </div>
+          </div>
+          <div class="skill-cat">
+            <div class="skill-cat-title">Dialers</div>
+            <div class="skill-tags">
+              <span class="skill-tag">RingCentral</span>
+              <span class="skill-tag">Mojo Dialer</span>
+              <span class="skill-tag">8x8 Autodialer</span>
+              <span class="skill-tag">Zendesk</span>
+            </div>
+          </div>
+          <div class="skill-cat">
+            <div class="skill-cat-title">Creatives & AI</div>
+            <div class="skill-tags">
+              <span class="skill-tag">Canva</span>
+              <span class="skill-tag">CapCut</span>
+              <span class="skill-tag">Filmora</span>
+              <span class="skill-tag">Descript</span>
+              <span class="skill-tag">Gemini AI</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="contact-inner">
+          <div class="section-label">Get in Touch</div>
+          <h2 class="section-title">
+            Let's work<br /><em
+              style="
+                font-family: &quot;Cormorant Garamond&quot;, serif;
+                font-style: italic;
+              "
+              >together</em
+            >
+          </h2>
+          <p class="contact-desc">
+            Ready to help your business run smoother? I'd love to hear about
+            your needs and discuss how I can support your team.
+          </p>
+          <div class="contact-links">
+            <a
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=crstnjyrms05@gmail.com&su=Inquiry:%20Appointment%20Setter%20%26%20Customer%20Service&body=Hi%20Cristine%2C%0A%0AI%20was%20looking%20at%20your%20portfolio%20and%20would%20love%20to%20discuss%20how%20we%20might%20work%20together.%0A%0A%5BInsert%20details%20about%20your%20business%20here%5D%0A%0ABest%20regards%2C%0A%5BYour%20Name%5D"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-link"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m2 7 10 7 10-7" />
+              </svg>
+              crstnjyrms05@gmail.com
+            </a>
+            <a href="tel:+639454530538" class="contact-link">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.25h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.93a16 16 0 0 0 6.06 6.06l.93-.93a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"
+                />
+              </svg>
+              +63 945 453 0538
+            </a>
+          </div>
+          <p class="contact-detail">📍 Bayombong, Nueva Vizcaya, Philippines</p>
+          <p class="contact-detail">
+            🌐 Open to Remote Opportunities Worldwide
+          </p>
+          <p class="contact-detail">
+            ⏱ Typically responds within 3 hours during business hours
+          </p>
+          <br />
+          <a
+            href="https://www.upwork.com/nx/search/talent/details/~0131d830b3497d0909/profile?nbs=1&q=cristine%20joy%20lopez&pageTitle=Profile&_modalInfo=%5B%7B%22navType%22%3A%22slider%22,%22title%22%3A%22Profile%22,%22modalId%22%3A%221771742576729%22%7D%5D"
+            class="btn-primary"
+            style="margin-top: 8px"
+            >Send a Message</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span class="footer-name">Cristine Joy Lopez</span>
+      <span>© 2026 · Book with Joy</span>
+      <span>Bayombong, Philippines</span>
+    </footer>
+    <script src="js/script.js" defer></script>
+  </body>
+</html>
